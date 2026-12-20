@@ -1,0 +1,504 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\IfFileExists{microtype.sty}{\usepackage{microtype}}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\eX}{\mathsf e}
+\newcommand{\dist}{\operatorname{dist}}
+\setlength{\emergencystretch}{2em}
+\hypersetup{pdfauthor={Siyuan Li},pdftitle={Lipschitz extension and the L1 distortion of the dual}}
+\title{Lipschitz extension and the $L_1$ distortion of the dual}
+\author{Siyuan Li}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+Every Lipschitz map from a subset of an $n$-dimensional real normed
+space $X$ into a Banach space extends to all of $X$ with loss at most
+$C\sqrt n\,c_{L_1}(X^*)$, where $C$ is universal.
+This proves Naor's Conjecture~60.
+We construct a probability density on a zonotope by applying the
+arctangent to coordinates in a weighted frame. In the resulting
+coordinates a single trace estimate controls all directional
+derivatives of the density in $L_1$, independently of the number of
+generators. A second proof combines a product density
+with the linear-size sparsification theorem of Reis and Rothvoss.
+\end{abstract}
+
+\section{Introduction}
+All spaces are real. For a normed space $X$ write $\eX(X)$ for the
+infimum of $K\ge1$ such that every $1$-Lipschitz map from any
+$A\subseteq X$ to any Banach space $Z$ has a $K$-Lipschitz extension
+to $X$. Write $c_{L_1}(X^*)$ for the infimum of $D\ge1$ for which
+some map $\varphi:X^*\to L_1([0,1])$ and some $\lambda>0$ satisfy
+\begin{equation}\label{eq:metric}
+ \lambda\|u-v\|_{X^*}\le\|\varphi(u)-\varphi(v)\|_1
+       \le D\lambda\|u-v\|_{X^*}\qquad(u,v\in X^*).
+\end{equation}
+No linearity is assumed in \eqref{eq:metric}.
+
+\begin{theorem}\label{thm:main}
+For every integer $n\ge1$ and every $n$-dimensional normed space $X$,
+\[
+ \eX(X)\le 1080\, c_{L_1}(X^*)\sqrt n .
+\]
+\end{theorem}
+
+This is Conjecture~60 of Naor \cite[p.~32]{Naor}. In particular it
+replaces the Euclidean Banach--Mazur distance in \cite[(23)]{Naor}
+by the $L_1$ distortion of the dual. We make no attempt to optimize
+the numerical constant. At any loss strictly above the displayed
+bound, our construction provides a linear extension operator on the
+data, and for $A\ne\varnothing$ its values belong to the closed convex
+hull of the prescribed values.
+
+The geometric part is a translation estimate on zonotopes. For a
+probability measure $\mu$ we write $\tau_h\mu$ for the law of $Y+h$
+when $Y$ has law $\mu$, and use the total variation norm
+$\|\sigma\|_{\TV}=\sup_{|g|\le1}|\int g\,d\sigma|$, with Borel tests.
+For a density this norm is the full $L_1$ norm. A kernel supported
+in the unit ball, with $\|\tau_h\mu-\mu\|_{\TV}\le L\|h\|$, gives
+an extension with loss $O(L)$. Section~\ref{sec:transfer} proves this
+by interpolating at fixed scales, so that it suffices to estimate
+translations alone.
+
+Section~\ref{sec:kernel} constructs the kernel directly. The
+change of variables is chosen so that the gradient of a potential
+on its image is the inverse map. Integration by parts then controls
+the second moment of the gradient by the average trace of the
+inverse differential. The frame identity makes this estimate close. Section~\ref{sec:reduction} passes
+from \eqref{eq:metric} to finite zonotopes. The argument through
+Theorem~\ref{thm:main} is self-contained apart from standard facts of
+analysis and linear algebra. Section~\ref{sec:sparse-kernel} gives
+a second construction using \cite{RR}.
+
+\section{From translations to extensions}\label{sec:transfer}
+
+\begin{lemma}\label{lem:extension}
+Let $X$ be a finite-dimensional normed space and $L\ge1$.
+Suppose that a Borel probability $\mu$ supported in its closed
+unit ball $B_X$ satisfies
+\begin{equation}\label{eq:tv}
+ \|\tau_h\mu-\mu\|_{\TV}\le L\|h\|_X \qquad(h\in X).
+\end{equation}
+Then $\eX(X)\le270L$.
+\end{lemma}
+
+\begin{proof}
+Fix $A\subseteq X$ and a $1$-Lipschitz map $f:A\to Z$, with $Z$
+Banach. For $A=\varnothing$ take the zero extension. Otherwise
+extend $f$ first to $\overline A$ by continuity, and set
+$d(x)=\dist(x,A)$. Choose a Borel map $a:X\to\overline A$
+with $a(x)=x$ on $\overline A$ and $\|a(x)-x\|\le2d(x)$.
+Off $\overline A$ use the first point of a fixed countable dense
+sequence in $A$ satisfying the inequality. Thus $b=f\circ a$
+is Borel, has separable range and satisfies
+\begin{equation}\label{eq:near}
+ \|b(x)-b(y)\|\le 2d(x)+\|x-y\|+2d(y).
+\end{equation}
+In particular it is bounded on bounded sets.
+
+For $t>0$ let $\mu_{x,t}$ be the law of $x+tY$, where $Y$ has law
+$\mu$. By \eqref{eq:tv},
+\[
+ \|\mu_{x,t}-\mu_{y,t}\|_{\TV}\le L\|x-y\|/t.
+\]
+For $d>0$ and $t=2^j$, $j\in\mathbb Z$, set
+\[
+ w_t(d)=\max\{0,\min\{2d/t-1,\,2-d/t\}\}.
+\]
+These weights sum to one. Indeed for $r\le d<2r$ with $r$ dyadic
+only $r,2r$ can contribute, with weights $2-d/r$ and $d/r-1$.
+Each weight is $2/t$-Lipschitz and positive only if $d/2<t<2d$.
+For $x\notin\overline A$ put
+\[
+ \nu_x=\sum_{t\ \mathrm{dyadic}} w_t(d(x))\mu_{x,t},
+ \qquad F(x)=\int b(z)\,d\nu_x(z).
+\]
+On $\overline A$ take $\nu_x$ to be the point mass at $x$ and
+$F(x)=b(x)$. These Bochner integrals exist since $\nu_x$ is
+supported in the closed ball of radius $2d(x)$ about $x$.
+In particular \eqref{eq:near} gives
+$\|F(x)-b(x)\|\le10d(x)$.
+
+Take distinct $x,y$, write $\rho=\|x-y\|$, and suppose
+$d=d(x)\le d(y)\le d+\rho$. If $\rho\ge d/2$, \eqref{eq:near} gives
+\[
+ \|F(x)-F(y)\|\le 12(d+d(y))+\rho\le61\rho .
+\]
+If $\rho<d/2$, the union of the two sets of active scales has at
+most four members and all exceed $d/2$. By first moving the centre
+and then changing the weights we obtain
+\begin{align*}
+ \|\nu_x-\nu_y\|_{\TV}
+ &\le \sum_t w_t(d)L\rho/t+\sum_t|w_t(d)-w_t(d(y))|\\
+ &\le (2L+16)\rho/d.
+\end{align*}
+On either support $\|z-x\|\le\rho+2d(y)\le7d/2$ and
+$d(z)\le9d/2$, so $\|b(z)-b(x)\|\le15d$.
+Subtracting $b(x)$ in both integrals bounds $\|F(x)-F(y)\|$ by
+$15(2L+16)\rho\le270L\rho$. All choices preceding the integration
+are independent of $f$. Averaging and taking limits preserve
+linearity in $f$ and the stated closed convex hull property.
+\end{proof}
+
+\section{A compactly supported density on a zonotope}\label{sec:kernel}
+
+Write $|\cdot|$ for Euclidean length and $\|\cdot\|_K$ for the norm
+whose closed unit ball is a centrally symmetric convex body $K$
+centred at zero. The sum of the
+segments below denotes their Minkowski sum.
+
+\begin{lemma}\label{lem:zonotope-kernel}
+Let $K=\sum_{i=1}^m[-a_i,a_i]$ be a full-dimensional zonotope in
+$\mathbb R^n$, $n\ge 1$. There is a nonnegative $C^1$ function
+$p$ supported in $K$ with $\int_{\mathbb R^n}p(x)\,dx=1$ and
+\[
+ \int_{\mathbb R^n}|p(x-h)-p(x)|\,dx
+ \le 4\sqrt n\,\|h\|_K\qquad(h\in\mathbb R^n).
+\]
+\end{lemma}
+
+\begin{proof}
+\textit{Choice of coordinates.}
+The assertion is invariant under invertible linear maps by change of
+variables. Discard zero generators. We justify the Lewis normalization
+\begin{equation}\label{eq:g-frame}
+ K=\sum_{i=1}^m c_i[-u_i,u_i],\qquad
+ |u_i|=1,\quad c_i>0,\quad \sum_i c_i u_i u_i^T=I_n.
+\end{equation}
+Maximize $|\det Q|$ over real $n$ by $n$ matrices $Q$ satisfying
+$\sum_i |Q a_i|\le n$. The constraint set is compact since the
+$a_i$ span, and some invertible matrix is feasible. Thus a maximizer
+$Q$ is invertible, with $\sum_i|Qa_i|=n$ by rescaling. Put
+$c_i=|Qa_i|$ and $u_i=Qa_i/c_i$. For any real $n$ by $n$ matrix $E$
+the function
+\[
+ s\longmapsto
+ \log|\det((I_n+sE)Q)|-n\log\left(\sum_i|(I_n+sE)Qa_i|\right)
+\]
+has a local maximum at zero by rescaling to the constraint. Its derivative
+there is $\operatorname{tr} E-\sum_i c_i u_i^T E u_i$. Vanishing for
+every $E$ proves \eqref{eq:g-frame} after replacing $K$ by $QK$.
+Taking traces yields $\sum_i c_i=n$.
+
+\medskip
+\noindent\textit{The change of variables.}
+For $y\in\R^n$ write $s_i=\langle y,u_i\rangle$ and set
+\begin{equation}\label{eq:T}
+ T(y)=\sum_i c_i\arctan(s_i)\,u_i,\qquad
+ M=\mathrm DT(y)=\sum_i\frac{c_i}{1+s_i^2}u_i u_i^T .
+\end{equation}
+The image $\Omega$ of $T$ lies in $(\pi/2)K$. The differential
+is positive definite by \eqref{eq:g-frame}. Hence $T$ is injective,
+as is seen by integrating the differential along a segment and
+taking the inner product with the segment direction. The inverse
+function theorem shows that $\Omega$ is open and that the inverse
+$y=y(x)$ on $\Omega$ is smooth, with $\mathrm Dy(x)=M^{-1}$.
+
+On $\Omega$ define
+\[
+ W(T(y))=\tfrac12\sum_i c_i\log(1+s_i^2).
+\]
+The gradient in $y$ of the right hand side is $My$.
+Since $M$ is symmetric and invertible, this gives
+\begin{equation}\label{eq:inverse}
+ \nabla W(x)=y(x),\qquad
+ \langle x,y(x)\rangle=\sum_i c_i s_i\arctan(s_i)\ge W(x).
+\end{equation}
+The inequality follows by integrating $\arctan(t)$ from $0$ to
+$s_i$, which gives $s_i\arctan(s_i)-\frac12\log(1+s_i^2)\ge0$.
+Every finite sublevel set of $W$ is compact in $\Omega$. Indeed
+the corresponding closed set of $y$ has all $s_i$ bounded and hence
+$|y|^2=\sum_i c_i s_i^2$ bounded. Its image under $T$ is compact.
+
+\medskip
+\noindent\textit{Bounds for the inverse differential.}
+For any representation $v=\sum_i c_i z_i u_i$ we have
+\begin{equation}\label{eq:compression}
+ v^TM^{-1}v\le\sum_i c_i(1+s_i^2)z_i^2 .
+\end{equation}
+Indeed weighted Cauchy--Schwarz gives
+$\langle v,w\rangle^2\le(w^TMw)\sum_i c_i(1+s_i^2)z_i^2$,
+and we can take $w=M^{-1}v$.
+For $v\in K$ choose $|z_i|\le1$. For each Euclidean coordinate
+vector $e_j$ use $z_i=\langle e_j,u_i\rangle$ by
+\eqref{eq:g-frame}, then sum over $j$. The two bounds are
+\begin{equation}\label{eq:two}
+ v^TM^{-1}v\le n+|y|^2\quad(v\in K),\qquad
+ \operatorname{tr}(M^{-1})\le n+|y|^2 .
+\end{equation}
+In particular, summing over the coordinate directions in the
+second bound has cost no additional factor of $n$.
+
+\medskip
+\noindent\textit{The density.}
+Write $r_+=\max\{r,0\}$ and set on $\Omega$
+\[
+ P=(1-W/n)_+^{2n},\qquad Q=(1-W/n)_+^{2n-1}.
+\]
+Both vanish outside a compact subset of $\Omega$. Extend by zero
+off $\Omega$, so that $P$ is $C^1$ even for $n=1$, and put
+$I=\int P>0$, since $W(0)=0$. By \eqref{eq:inverse},
+\[
+ 0\le P\le Q,\qquad Q-P=QW/n,\qquad \nabla P=-2Qy
+ \qquad\text{on }\Omega.
+\]
+All integrals below are over $\Omega$. The vector fields we
+integrate by parts are compactly supported there.
+
+Integrating the divergence of $Px$ and using \eqref{eq:inverse}
+gives $2\int QW\le2\int Q\langle x,y\rangle=nI$, so
+$\int Q\le 3I/2$.
+Next integrate the divergence of $Py$. By \eqref{eq:two},
+\[
+ 2\int Q|y|^2=\int P\operatorname{tr}(M^{-1})
+ \le nI+\int P|y|^2\le nI+\int Q|y|^2 .
+\]
+Thus $\int Q|y|^2\le nI$. For each $v\in K$, integration of
+$\partial_v(P\langle v,y\rangle)$ gives
+\[
+ 2\int Q\langle v,y\rangle^2
+   =\int P v^TM^{-1}v\le nI+\int P|y|^2\le2nI .
+\]
+Consequently
+\[
+ \int |\partial_v P|
+ \le2\left(\int Q\right)^{1/2}
+       \left(\int Q\langle v,y\rangle^2\right)^{1/2}
+ \le \sqrt{6n}\,I .
+\]
+Let $p$ be the density obtained by dilating the law with density
+$P/I$ by the factor $2/\pi$ about zero. It is supported in $K$,
+and for $v\in K$ its directional derivative has $L_1$ norm at most
+$(\pi/2)\sqrt{6n}\le4\sqrt n$. Integration along segments, followed
+by translation invariance of Lebesgue measure, proves the lemma.
+\end{proof}
+
+\section{Passing from the dual to a zonotope}\label{sec:reduction}
+
+We include the finite-dimensional reduction so that neither
+differentiability of Lipschitz maps into $L_1$ nor attainment of the
+optimal distortion is needed.
+
+\begin{lemma}\label{lem:linear}
+Suppose $1\le n=\dim X<\infty$ and \eqref{eq:metric} holds.
+For each $\varepsilon>0$ there are a positive integer $N$ and
+a linear map $B:X^*\to\ell_1^N$ such that
+\[
+ \|v\|_{X^*}\le\|Bv\|_1\le(1+\varepsilon)D\|v\|_{X^*}
+ \qquad(v\in X^*).
+\]
+\end{lemma}
+
+\begin{proof}
+Write $E=X^*$ and divide $\varphi$ by $\lambda$. Fix
+$0<\delta<1/4$ sufficiently small that
+$(D+\delta)/(1-3\delta)\le(1+\varepsilon)D$.
+Convolve $\varphi$ on $E$ with a smooth nonnegative probability
+density supported in $(\delta/(2D))B_E$ to get $\Phi$.
+This is a smooth $L_1$-valued function, by differentiation of the
+compactly supported kernel under the integral on each bounded set.
+It is $D$-Lipschitz and
+$\|\Phi(u)-\varphi(u)\|_1\le\delta/2$ everywhere.
+
+For every $\|v\|_E=1$ and $u\in E$ we have
+\[
+ 1-\delta\le\|\Phi(u+v)-\Phi(u)\|_1
+ \le\int_0^1\|\mathrm D\Phi(u+tv)v\|_1\,dt .
+\]
+Choose $R>0$ so that $(R/(R+1))^n\ge1-\delta$.
+Integrate in $u$ over $R B_E$. Since $R B_E+tv\subseteq Q=(R+1)B_E$,
+translation invariance gives
+\[
+ 1-2\delta\le \frac1{|Q|}\int_Q\|\mathrm D\Phi(w)v\|_1\,dw\le D
+ \qquad(\|v\|_E=1),
+\]
+where $|Q|$ denotes Lebesgue volume in fixed coordinates.
+
+Partition $Q$ into finitely many Borel sets $Q_k$ on each of which
+the derivative varies by at most $\delta/2$ in operator norm. This is
+possible by compactness. In each nonempty cell approximate the
+derivative at a representative by a linear map $B_k:E\to L_1$ with
+simple function values and operator norm error at most $\delta/2$.
+Indeed approximate the images of a fixed basis, using boundedness of
+its coordinate functionals. Taking a common finite measurable
+partition of $[0,1]$, the resulting simple functions are represented
+isometrically in a finite $\ell_1$ space by multiplying their values
+by the measures of their cells. Concatenating the blocks
+$(|Q_k|/|Q|)B_k$ gives a linear map into some $\ell_1^N$ whose
+norm at every unit vector is between $1-3\delta$ and $D+\delta$.
+Divide by $1-3\delta$ to obtain $B$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Given any admissible $D$ in \eqref{eq:metric}, use
+Lemma~\ref{lem:linear} and put $D'=(1+\varepsilon)D$.
+Identify $X^{**}$ with $X$ and consider the zonotope
+\[
+ K=(D')^{-1}B^*[-1,1]^N\subset X.
+\]
+Its support function at $v\in X^*$ is $\|Bv\|_1/D'$.
+Comparison with the support function $\|v\|_{X^*}$ of $B_X$ and
+separation of closed convex sets give
+\begin{equation}\label{eq:sandwich}
+ (D')^{-1} B_X\subseteq K\subseteq B_X .
+\end{equation}
+In particular $K$ has full dimension and
+$\|h\|_K\le D'\|h\|_X$. The density of
+Lemma~\ref{lem:zonotope-kernel} is supported in $B_X$ and satisfies
+\eqref{eq:tv} with $L=4D'\sqrt n$.
+Lemma~\ref{lem:extension} yields
+$\eX(X)\le1080 D'\sqrt n$.
+Let $\varepsilon$ tend to zero and take the infimum over $D$.
+This family is nonempty since a basis identifies $X^*$ up to
+finite distortion with $\ell_1^n$, which embeds isometrically into
+$L_1([0,1])$ via disjoint intervals.
+\end{proof}
+
+\section{A second proof by sparsification}\label{sec:sparse-kernel}
+
+Here we give an alternative proof of the universal bound in
+Theorem~\ref{thm:main} with an unspecified absolute constant. We
+first isolate the dependence on the number of generators.
+
+\begin{lemma}\label{lem:cube}
+Suppose that for $D_0\ge1$ and a linear map $T:\R^m\to X$,
+\[
+ D_0^{-1} B_X\subseteq P=T[-1,1]^m\subseteq B_X.
+\]
+Then $\eX(X)\le540\sqrt{3m}\,D_0$ for $\dim X\ge1$.
+\end{lemma}
+
+\begin{proof}
+Identify $X$ linearly with $\R^n$. Define
+\[
+  g(t)=\sqrt{3/2}\,\max\{1-|t|,0\},\qquad
+  G(u)=\prod_{i=1}^m g(u_i).
+\]
+We have $\|g\|_2=\|G\|_2=1$ and $\|g'\|_2^2=3$.
+By absolute continuity, Cauchy--Schwarz on the interval between
+$t-a$ and $t$, and integration in $t$,
+\[
+  \|g(\cdot-a)-g\|_2^2\leq 3a^2 \qquad(a\in\mathbb R).
+\]
+Set $b(a)=\int_{\mathbb R}g(t-a)g(t)\,dt\in[0,1]$.
+The inner products of the square roots of the densities factor,
+so for $v\in\mathbb R^m$,
+\[
+  \|G(\cdot-v)-G\|_2^2
+  =2\left(1-\prod_{i=1}^m b(v_i)\right)
+  \leq 2\sum_{i=1}^m(1-b(v_i))
+  \leq 3\|v\|_2^2 .
+\]
+For the probability $\nu$ with density $G^2$, Cauchy--Schwarz now gives
+\[
+ \|\tau_v\nu-\nu\|_{\mathrm{TV}}
+ \leq \|G(\cdot-v)-G\|_2\,\|G(\cdot-v)+G\|_2
+ \leq 2\sqrt{3}\,\|v\|_2 .
+\]
+Let $\mu=T_\#\nu$. This probability is supported in $P$. For each
+$h\in\mathbb R^n$, compactness of the cube gives a lift $Tv=h$ with
+$\|v\|_\infty=\|h\|_P$. Since $\tau_h\mu=T_\#(\tau_v\nu)$
+and pushforward contracts total variation by the test function definition,
+\[
+  \|\tau_h\mu-\mu\|_{\mathrm{TV}}
+  \leq 2\sqrt{3m}\,\|h\|_P.
+\]
+This argument chooses a lift separately for each difference $h$.
+Thus \eqref{eq:tv} holds with $L=2\sqrt{3m}\,D_0$.
+Apply Lemma~\ref{lem:extension}.
+\end{proof}
+
+For the map $B:X^*\to\ell_1^N$ in Lemma~\ref{lem:linear}, choose
+coordinates on $X^*$. Apply the linear-size sparsification theorem
+of Reis and Rothvoss \cite[Theorem~1, p.~3]{RR} to the resulting
+$N$ by $n$ matrix with accuracy $1/2$. Upon discarding zero rows,
+the rescaled matrix defines $B_0:X^*\to\ell_1^m$ for some
+$m\le C_0n$, with $C_0$ universal, and
+\[
+ \tfrac12\|Bv\|_1\le\|B_0v\|_1\le\tfrac32\|Bv\|_1\qquad(v\in X^*).
+\]
+Put $D'=(1+\varepsilon)D$ as before.
+The support function comparison giving \eqref{eq:sandwich} now
+shows that $T=2B_0^*/(3D')$ satisfies Lemma~\ref{lem:cube}
+with $D_0=3D'$. Thus
+$\eX(X)\le1620\sqrt{3C_0n}\,D'$, and taking the same infima
+proves the asserted order bound.
+
+\section*{Scope of formal verification}
+The accompanying Lean~4 project proves the assertion of
+Conjecture~60 with universal coefficient $16000$. The smaller
+coefficient $1080$ in Theorem~\ref{thm:main} is proved above.
+The formal proof follows Sections~\ref{sec:transfer}--\ref{sec:reduction},
+with a finite weight iteration in place of the determinant maximization.
+It uses neither the product-kernel proof nor the sparsification
+theorem of \cite{RR}.
+
+Here is the weight iteration in the notation of
+Section~\ref{sec:kernel}. Work with the original generators $a_i$.
+For $c_i>0$ put $A=\sum_i a_i a_i^T/c_i$ and
+$\lambda_i=a_i^T A^{-1}a_i/c_i$. Taking the trace of $A^{-1}A$
+gives $\sum_i\lambda_i=n$. Start with all $c_i=1$.
+Then $\lambda_i\le c_i$ since $a_i a_i^T\le A$ initially.
+Given this inequality, set $c'_i=(c_i+\lambda_i)/2$ and form the
+corresponding $A'$. Now $0<c'_i\le c_i$, so $A'\ge A$ and
+\[
+ a_i^T(A')^{-1}a_i\le a_i^TA^{-1}a_i=c_i\lambda_i\le(c'_i)^2 .
+\]
+Thus the inequality persists. The excess $\sum_i c_i-n$ halves,
+so finitely many steps give $\sum_i c_i\le 2n$. In the coordinates
+with generators $A^{-1/2}a_i=c_i u_i$ we then have
+$\sum_i c_i u_i u_i^T=I_n$ and $|u_i|\le1$.
+These weaker bounds suffice in \eqref{eq:two} with $2n$ replacing
+$n$ on the right. The formal proof implements the same estimates
+directly using the pairing of $X$ with $X^*$.
+
+In these coordinates $2W(x)\le |y|^2$ follows from
+$\log(1+s_i^2)\le s_i^2$. Thus the second divergence calculation
+in Section~\ref{sec:kernel}, with the modified trace estimate, gives
+\[
+ \int Q|y|^2\le2nI,\qquad
+ \int(Q-P)=\frac1n\int QW\le I .
+\]
+The directional calculation gives
+$\int Q\langle v,y\rangle^2\le2nI$ for $v\in K$.
+Hence $P/I$ has directional derivative of $L_1$ norm at most
+$4\sqrt n$ in those directions. Its support lies in $2K$.
+The formal proof accounts for the support by halving the averaging
+scales. It uses a finite linearization at distortion at most $2D$ and
+proves an admissible loss of $16000D\sqrt n$ for every embedding in
+\eqref{eq:metric} before taking the infimum.
+
+\paragraph{AI disclosure.}
+Siyuan Li set the research goals and acceptance criteria.
+OpenAI Codex with GPT models developed the proofs, drafted the
+manuscript, wrote the Lean code and performed internal AI reviews.
+No independent human peer review is claimed.
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{Naor}
+A. Naor, \emph{Extension, separation and isomorphic reverse
+isoperimetry},
+\href{https://arxiv.org/pdf/2112.11523v5}{arXiv:2112.11523v5},
+Conjecture~60, p.~32.
+See also the
+\href{https://ems.press/content/book-files/47359}{EMS edition},
+Conjecture~60.
+
+\bibitem{RR}
+V. Reis and T. Rothvoss, \emph{Linear-size $\ell_1$ sparsifiers},
+\href{https://arxiv.org/pdf/2606.28147v2}{arXiv:2606.28147v2},
+2026.
+
+\end{thebibliography}
+\end{document}
